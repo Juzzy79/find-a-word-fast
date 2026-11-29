@@ -170,7 +170,7 @@ export const CloudMatchHub: React.FC<CloudMatchHubProps> = ({
   };
 
   return (
-    <div className="w-full mx-auto mb-4 rounded-3xl bg-dark-900/90 border border-cyan-500/40 p-3 sm:p-4 shadow-xl shadow-cyan-950/20 backdrop-blur-md">
+    <div className="w-full rounded-2xl bg-dark-900/90 border border-cyan-500/40 p-4 shadow-xl shadow-cyan-950/20 backdrop-blur-md">
       {/* Top Bar: Room ID, Status, Actions */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2.5">
@@ -349,7 +349,7 @@ export const CloudMatchHub: React.FC<CloudMatchHubProps> = ({
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
           {participants.map((player, idx) => {
             const isMe = player.toLowerCase() === currentPlayer.toLowerCase();
             const res = roundResults[player.toLowerCase()];
@@ -360,7 +360,7 @@ export const CloudMatchHub: React.FC<CloudMatchHubProps> = ({
             return (
               <div
                 key={`participant-${idx}`}
-                className={`p-2.5 rounded-2xl border flex items-center justify-between gap-2 transition-all ${
+                className={`h-full min-w-0 p-3 rounded-xl border flex items-center justify-between gap-2 transition-all ${
                   hasPlayed
                     ? 'bg-dark-950/80 border-slate-700/80 text-slate-200'
                     : isLiveNow
@@ -555,7 +555,7 @@ export const CloudMatchHub: React.FC<CloudMatchHubProps> = ({
           </div>
         ) : !hasFinishedThisRound && !isRunning && !isPaused ? (
           /* CASE 3: Current player hasn't played their turn yet! */
-          <div className="p-3 rounded-2xl bg-dark-950/80 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
+          <div className="min-h-[60px] p-3 rounded-2xl bg-dark-950/80 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="text-xs font-bold text-slate-200">
                 It's your turn for Round {currentRoundIndex + 1}!
@@ -587,6 +587,24 @@ export const CloudMatchHub: React.FC<CloudMatchHubProps> = ({
                 <span>Start Round {currentRoundIndex + 1} Turn</span>
               </button>
             </div>
+          </div>
+        ) : !hasFinishedThisRound && (isRunning || isPaused) ? (
+          /* CASE 3B: Round is actively in progress — keeps exact same height so board never jumps */
+          <div className="min-h-[60px] p-3 rounded-2xl bg-dark-950/60 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-bold text-emerald-300">
+                {isPaused ? `Round ${currentRoundIndex + 1} paused` : `Round ${currentRoundIndex + 1} in progress`}
+              </div>
+              <div className="text-xs text-slate-400">
+                {deduplicatedResults.length > 0
+                  ? `Target time to beat: ${formatMs(deduplicatedResults[0].elapsedMs)} (${deduplicatedResults[0].playerName})`
+                  : 'Find all words as fast as you can!'}
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">
+              <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}`} />
+              <span>{isPaused ? 'Paused' : 'Clock Running'}</span>
+            </span>
           </div>
         ) : hasFinishedThisRound ? (
           /* CASE 4: Current player finished, waiting for opponent */

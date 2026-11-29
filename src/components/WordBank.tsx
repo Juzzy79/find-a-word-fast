@@ -34,10 +34,10 @@ export const WordBank: React.FC<WordBankProps> = ({
   });
 
   return (
-    <div className="w-full" role="region" aria-label={`Target words list, ${remainingCount} remaining`}>
-      <div className="glass-panel rounded-2xl p-2.5 sm:p-4 border-slate-800 shadow-xl flex flex-col lg:max-h-[min(76vh,880px)]">
+    <div className="w-full flex flex-col" role="region" aria-label={`Target words list, ${remainingCount} remaining`}>
+      <div className="glass-panel rounded-2xl p-4 border-slate-800 shadow-xl flex flex-col flex-1 lg:max-h-[min(74vh,720px)]">
         {/* Header: Theme title & Sort buttons */}
-        <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-800/80 shrink-0">
+        <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-800/80 shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-mono uppercase text-emerald-400 font-semibold tracking-wider flex items-center gap-1">

@@ -72,24 +72,24 @@
 }
 
 /* Responsive WordGrid Dimensions:
-   Mobile (<1024px): fits compact viewport without vertical scrolling: min(94vw, 48dvh, 480px)
-   Desktop (>=1024px): takes up maximum remaining screen width & height alongside left word bank! */
+   Keeps the live grid and the "Board Hidden for Fair Play" state in the exact same square box
+   within the shared column without dwarfing the word list. */
 .wordrush-grid-board {
-  width: min(94vw, 48dvh, 480px);
-  height: min(94vw, 48dvh, 480px);
+  width: min(100%, 48dvh, 460px);
+  aspect-ratio: 1 / 1;
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .wordrush-grid-board {
-    width: min(88vw, 60vh, 600px);
-    height: min(88vw, 60vh, 600px);
+    width: min(100%, 58vh, 560px);
+    aspect-ratio: 1 / 1;
   }
 }
 
 @media (min-width: 1024px) {
   .wordrush-grid-board {
-    width: min(calc(100vw - 380px), 76vh, 880px);
-    height: min(calc(100vw - 380px), 76vh, 880px);
+    width: min(100%, 62vh, 620px);
+    aspect-ratio: 1 / 1;
   }
 }
 

@@ -780,7 +780,7 @@ export function App() {
 
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-1.5 sm:p-4 flex flex-col justify-start">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 flex flex-col justify-start">
         {activeTab === 'stats' ? (
           <Suspense fallback={<div className="p-8 text-center text-sm text-slate-400">Loading stats...</div>}>
             <StatsDashboard currentPlayer={currentPlayer} />

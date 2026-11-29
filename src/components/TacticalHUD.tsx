@@ -16,7 +16,7 @@ export const TacticalHUD: React.FC<TacticalHUDProps> = ({
   dodgedTrapsCount = 0
 }) => {
   return (
-    <div className="w-full max-w-4xl mx-auto mb-2 space-y-1.5 pointer-events-none select-none">
+    <div className="w-full space-y-2 pointer-events-none select-none">
       {/* 1. Earned Trap Toast Alert */}
       {earnedTrapAlert && (
         <div className="flex items-center justify-center animate-bounce-subtle">

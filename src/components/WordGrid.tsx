@@ -301,10 +301,10 @@ export const WordGrid: React.FC<WordGridProps> = ({
   };
 
   return (
-    <div className="flex flex-col items-center w-full select-none">
-      {/* Zoom and Pan Controls */}
-      <div className="w-full flex items-center justify-between text-xs text-slate-400 mb-2 px-1 sm:px-2">
-        <div className="flex items-center gap-2">
+    <div className="glass-panel rounded-2xl p-4 border-slate-800 shadow-xl flex flex-col w-full select-none">
+      {/* Board Header Row: Grid Metadata & Inline Zoom Controls */}
+      <div className="w-full flex items-center justify-between gap-2 text-xs text-slate-400 pb-3 mb-3 border-b border-slate-800/80 shrink-0">
+        <div className="flex items-center gap-2 flex-wrap">
           <span className="font-mono uppercase tracking-wider text-xs bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700/60">
             {size} × {size} Grid
           </span>
@@ -331,7 +331,7 @@ export const WordGrid: React.FC<WordGridProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-1 bg-dark-900 border border-slate-800 rounded-xl p-0.5">
+        <div className="flex items-center gap-0.5 shrink-0">
           <button
             onClick={() => setZoomLevel(prev => Math.max(0.7, prev - 0.1))}
             className="w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
@@ -340,7 +340,7 @@ export const WordGrid: React.FC<WordGridProps> = ({
           >
             <ZoomOut className="w-4 h-4" />
           </button>
-          <span className="font-mono text-xs px-1.5 min-w-[40px] text-center select-none">{Math.round(zoomLevel * 100)}%</span>
+          <span className="font-mono text-xs px-1 min-w-[40px] text-center select-none">{Math.round(zoomLevel * 100)}%</span>
           <button
             onClick={() => setZoomLevel(prev => Math.min(1.4, prev + 0.1))}
             className="w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
@@ -361,10 +361,10 @@ export const WordGrid: React.FC<WordGridProps> = ({
       </div>
 
       {/* Grid Canvas Wrapper with Zoom Scaling */}
-      <div className="w-full overflow-auto flex justify-center p-1 sm:p-2">
+      <div className="w-full flex-1 overflow-auto flex items-center justify-center">
         <div
           style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'top center' }}
-          className="transition-transform duration-150 ease-out"
+          className="w-full flex justify-center transition-transform duration-150 ease-out"
         >
           <div
             ref={gridContainerRef}

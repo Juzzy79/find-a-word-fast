@@ -169,7 +169,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
   };
 
   return (
-    <div className="flex flex-col flex-1">
+    <div className="flex flex-col flex-1 gap-4 w-full">
       {/* Live Cloud Match Hub (Real-time Turn-based / Series Progression) */}
       {activeCloudMatch ? (
         <Suspense fallback={null}>
@@ -195,7 +195,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
         </Suspense>
       ) : opponentsList.length > 0 && !isRunning ? (
         /* Local / Offline Share Link Challenge Banner */
-        <div className="w-full mx-auto mb-3 p-3 rounded-2xl bg-cyan-950/40 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="w-full p-4 rounded-2xl bg-cyan-950/40 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
             <Swords className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>
@@ -245,7 +245,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
       ) : (
         /* Quick Mode Select Strip (Gives Zen equal visibility alongside Duel, Series, Weekly) */
         <div
-          className="w-full max-w-4xl mx-auto mb-2 flex items-center justify-center sm:justify-between gap-2 flex-wrap"
+          className="w-full flex items-center justify-center sm:justify-between gap-2 flex-wrap"
           role="group"
           aria-label="Game mode selector"
         >
@@ -324,7 +324,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
       />
 
       {/* Mobile Compact Word List Strip ("N left") */}
-      <div className="lg:hidden w-full mb-2.5">
+      <div className="lg:hidden w-full">
         <button
           onClick={() => setIsMobileWordSheetOpen(true)}
           aria-expanded={isMobileWordSheetOpen}
@@ -400,7 +400,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
 
       {/* Start Turn Callout (only for timed competitive modes when not in active cloud match) */}
       {game.mode !== 'zen' && !isRunning && !isPaused && !isCompletedThisRound && !activeCloudMatch && (
-        <div className="w-full mx-auto mb-3 p-4 rounded-2xl bg-dark-900 border border-emerald-500/40 text-center shadow-xl shadow-emerald-500/5">
+        <div className="w-full p-4 rounded-2xl bg-dark-900 border border-emerald-500/40 text-center shadow-xl shadow-emerald-500/5">
           <div className="text-sm font-bold text-slate-200 mb-1">
             Ready to race, {currentPlayer}?
           </div>
@@ -443,10 +443,10 @@ export const GameScreen: React.FC<GameScreenProps> = ({
         </Suspense>
       )}
 
-      {/* Main Game Arena: Left WordBank Sidebar + Large Board on Desktop */}
-      <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-3 sm:gap-6 w-full">
+      {/* Main Game Arena: Left WordBank Sidebar + Board Card sharing one top baseline */}
+      <div className="flex flex-col lg:flex-row lg:items-stretch gap-4 w-full">
         {/* Target Words Bank (Desktop sidebar: hidden on mobile, left sidebar on desktop) */}
-        <div className="hidden lg:block w-72 xl:w-80 shrink-0">
+        <div className="hidden lg:flex lg:w-72 xl:w-80 shrink-0">
           <WordBank
             words={board.words}
             theme={board.theme}
@@ -456,8 +456,8 @@ export const GameScreen: React.FC<GameScreenProps> = ({
           />
         </div>
 
-        {/* Interactive Grid Canvas (Takes full space) */}
-        <div className="flex-1 flex justify-center w-full">
+        {/* Interactive Grid Card (Aligns with right edge of shared column) */}
+        <div className="flex-1 min-w-0 flex">
           <WordGrid
             board={board}
             onWordFound={onWordFound}
@@ -473,7 +473,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
       </div>
 
       {/* Bottom Controls Bar */}
-      <div className="w-full mx-auto mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs">
+      <div className="w-full pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-xs">
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => onOpenCompetition()}

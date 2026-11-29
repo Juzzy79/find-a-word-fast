@@ -60,11 +60,11 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = React.memo(({
 
   return (
     <div
-      className="w-full max-w-4xl mx-auto mb-1.5 sm:mb-3"
+      className="w-full"
       role="region"
       aria-label="Game timer and word progress"
     >
-      <div className={`glass-panel rounded-2xl p-2.5 sm:p-3 sm:px-5 flex flex-col gap-2 transition-all ${
+      <div className={`glass-panel rounded-2xl p-4 flex flex-col gap-2 transition-all ${
         isUntimed
           ? 'border-teal-500/30 bg-gradient-to-r from-dark-900 via-teal-950/20 to-dark-900 shadow-lg shadow-teal-500/5'
           : isRunning

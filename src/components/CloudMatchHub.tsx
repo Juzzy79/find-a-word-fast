@@ -77,11 +77,22 @@ export const CloudMatchHub: React.FC<CloudMatchHubProps> = ({
     return acc;
   }, []).sort((a, b) => a.elapsedMs - b.elapsedMs);
 
-  // All known participants
-  const participants = Array.from(new Set([
+  // All known participants (including any active live streamers, deduplicated case-insensitively)
+  const activeStreamerNames = Object.values(match.liveStreams || {})
+    .filter(s => s?.isPlaying && s.roundIndex === currentRoundIndex && (Date.now() - (s.lastHeartbeat || 0) < 30000))
+    .map(s => s.playerName)
+    .filter(Boolean);
+
+  const participants = [
     ...match.participants,
-    ...deduplicatedResults.map(r => r.playerName)
-  ]));
+    ...deduplicatedResults.map(r => r.playerName),
+    ...activeStreamerNames
+  ].reduce<string[]>((acc, name) => {
+    if (name && !acc.some(existing => existing.toLowerCase() === name.toLowerCase())) {
+      acc.push(name);
+    }
+    return acc;
+  }, []);
 
   // Check turn completion for current player
   const myResult = roundResults[currentPlayer.toLowerCase()];
@@ -354,7 +365,11 @@ export const CloudMatchHub: React.FC<CloudMatchHubProps> = ({
             const isMe = player.toLowerCase() === currentPlayer.toLowerCase();
             const res = roundResults[player.toLowerCase()];
             const hasPlayed = !!res;
-            const liveStream = match.liveStreams?.[player.toLowerCase()] || match.liveStreams?.[player];
+            const sanitizedStreamKey = player.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+            const liveStream =
+              match.liveStreams?.[sanitizedStreamKey] ||
+              match.liveStreams?.[player.toLowerCase()] ||
+              match.liveStreams?.[player];
             const isLiveNow = !hasPlayed && !!liveStream?.isPlaying && liveStream.roundIndex === currentRoundIndex && (Date.now() - (liveStream.lastHeartbeat || 0) < 30000);
 
             return (

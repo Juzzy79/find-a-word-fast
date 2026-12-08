@@ -35,6 +35,9 @@ service cloud.firestore {
     //   - createdBy: string (required, 1-50 chars)
     //   - creatorUid: string (required, immutable, 1-128 chars, matches auth.uid on create)
     //   - creatorEmail: string (optional, max 100 chars)
+    //   - isChaosMode: bool (optional)
+    //   - isTacticsMode: bool (optional)
+    //   - liveStreams: map (optional, max 50 keys, live player round progress keyed by playerKey)
     //   - createdAt: timestamp or number (required, immutable)
     //   - lastUpdated: timestamp or number (required)
     //
@@ -112,7 +115,8 @@ service cloud.firestore {
                'id', 'roomCode', 'title', 'mode', 'gridSize', 'difficulty',
                'status', 'totalRounds', 'currentRoundIndex', 'rounds',
                'participants', 'participantUids', 'createdBy', 'creatorUid',
-               'creatorEmail', 'createdAt', 'lastUpdated'
+               'creatorEmail', 'isChaosMode', 'isTacticsMode', 'liveStreams',
+               'createdAt', 'lastUpdated'
              ]) &&
              data.id is string && data.id.size() >= 1 && data.id.size() <= 64 &&
              data.roomCode is string && data.roomCode.matches("^[A-Z0-9]{6}$") &&
@@ -129,6 +133,9 @@ service cloud.firestore {
              data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 50 &&
              data.creatorUid is string && data.creatorUid.size() >= 1 && data.creatorUid.size() <= 128 &&
              (!('creatorEmail' in data) || (data.creatorEmail is string && data.creatorEmail.size() <= 100)) &&
+             (!('isChaosMode' in data) || data.isChaosMode is bool) &&
+             (!('isTacticsMode' in data) || data.isTacticsMode is bool) &&
+             (!('liveStreams' in data) || (data.liveStreams is map && data.liveStreams.size() <= 50)) &&
              isValidTimestampOrNumber(data.createdAt) &&
              isValidTimestampOrNumber(data.lastUpdated);
     }
@@ -194,17 +201,17 @@ service cloud.firestore {
       // 3. Immutable match attributes (id, roomCode, creatorUid, createdAt) can never change.
       // 4. Either:
       //    a) Authenticated creator can update any field.
-      //    b) Non-creator or unauthenticated guest can only update participants, participantUids, rounds, currentRoundIndex, status, and lastUpdated.
+      //    b) Non-creator or unauthenticated guest can only update participants, participantUids, rounds, currentRoundIndex, status, liveStreams, and lastUpdated.
       allow update: if isValidMatch(request.resource.data) &&
                        isValidStatusTransition() &&
                        areImmutableFieldsUnchanged(['id', 'roomCode', 'creatorUid', 'createdAt']) &&
                        (
                          // Match creator can update any field
                          (isAuthenticated() && resource.data.creatorUid == request.auth.uid) ||
-                         // Non-creator or guest updates are restricted to participants, participantUids, rounds, currentRoundIndex, status, and lastUpdated
+                         // Non-creator or guest updates are restricted to participants, participantUids, rounds, currentRoundIndex, status, liveStreams, and lastUpdated
                          (
                            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-                             'participants', 'participantUids', 'rounds', 'currentRoundIndex', 'status', 'lastUpdated'
+                             'participants', 'participantUids', 'rounds', 'currentRoundIndex', 'status', 'liveStreams', 'lastUpdated'
                            ])
                          )
                        );

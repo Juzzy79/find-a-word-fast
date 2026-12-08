@@ -702,8 +702,12 @@ export function App() {
 
   const liveStreamData = useMemo(() => {
     if (!spectatingStream) return null;
+    const sanitizedKey = spectatingStream.playerName.toLowerCase().replace(/[^a-z0-9_]/g, '_');
     const key = spectatingStream.playerName.toLowerCase();
-    const liveObj = activeCloudMatch?.liveStreams?.[key] || activeCloudMatch?.liveStreams?.[spectatingStream.playerName];
+    const liveObj =
+      activeCloudMatch?.liveStreams?.[sanitizedKey] ||
+      activeCloudMatch?.liveStreams?.[key] ||
+      activeCloudMatch?.liveStreams?.[spectatingStream.playerName];
     return liveObj || spectatingStream;
   }, [spectatingStream, activeCloudMatch?.liveStreams]);
 
